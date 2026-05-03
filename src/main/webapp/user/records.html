@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Patients - MediLab Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="container">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>🏥 MediLab</h2>
+        <p>User Panel</p>
+      </div>
+
+      <ul class="menu">
+     <li><a href="user1.html">Dashboard</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+          <li  class="active"><a href="records.html">Medical Reports</a></li>
+        <li><a href="prescript.html">Prescriptions</a></li>
+        <li><a href="bills.html">Bills</a></li>
+        <li><a href="messages.html">Messages</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="logout.html">Logout</a></li>
+
+
+        
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h3>Hello, Dali 👋</h3>
+          <p>View and manage your medical reports</p>
+        </div>
+        <div class="user-profile">
+          <span class="username">Dali Vaishnav</span>
+          <img src="https://via.placeholder.com/45" alt="User Avatar" class="avatar">
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-header">
+          <h2>Medical Records</h2>
+          <!-- <a href="#" class="main-btn">Upload Report</a> -->
+            <button type="reset" class="main-btn" onclick="window.location.href='addlabreport.html'">Upload Report</button> 
+        </div>
+
+        <div class="stats-cards">
+          <div class="small-card">
+            <h4>Total Reports</h4>
+            <p>14</p>
+          </div>
+          <div class="small-card">
+            <h4>Blood Tests</h4>
+            <p>05</p>
+          </div>
+          <div class="small-card">
+            <h4>X-Rays</h4>
+            <p>03</p>
+          </div>
+          <div class="small-card">
+            <h4>Scans</h4>
+            <p>06</p>
+          </div>
+        </div>
+        
+        
+        
+        
+        <div class="table-card">
+  <h3>Recent Medical Reports</h3>
+
+  <!-- SEARCH + RESET -->
+  <form action="records.jsp" method="get">
+  
+      <input 
+      type="text" 
+      name="searchId" 
+      placeholder="Report ID"
+      style="
+        padding:10px 12px;
+        width:230px;
+        border:2px solid #13c5dd;
+        border-radius:8px;
+        outline:none;
+        font-family:Poppins;
+      "
+    />
+
+    <button 
+      type="submit" onclick="searchAppointment()"
+      style="
+        background:#13c5dd;
+        color:white;
+        border:none;
+        padding:10px 16px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:600;
+      "
+    >Search</button>
+
+  <!--   <input type="text" name="searchId" class="search" placeholder="Appointment ID">
+
+    <button type="submit" class="search-btn">Search</button>--> 
+
+    <button type="button" onclick="window.location.href='records.html'"
+      style="
+        background:#13c5dd;
+        color:white;
+        border:none;
+        padding:10px 16px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:600;
+      " >
+      Reset
+    </button>
+
+  </form>
+
+  <br>
+
+  <!-- JSP TABLE LOAD -->
+  <iframe 
+      src="records.jsp"
+      width="100%"
+      height="400px"
+      style="border:none;">
+  </iframe>
+
+</div>
+
+    
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

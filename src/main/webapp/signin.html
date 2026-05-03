@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediLab Login</title>
+  <link rel="stylesheet" href="signin.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="logo-icon">+</div>
+
+    <div class="brand-name">
+      Medi<span>Lab</span>
+    </div>
+
+    <div class="brand-sub">HOSPITAL</div>
+
+    <div class="welcome-text">
+      <h3>Welcome back!</h3>
+      <p>Please log in to continue.</p>
+    </div>
+  </div>
+
+  <!-- CENTER FORM -->
+  <div class="form-panel">
+    <h2><span>Sign In</span> to Your Account</h2>
+
+    <form action="signin" method="post">
+      <div class="input-box">
+        <label>Email Address</label>
+        <input type="email"  name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-box">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <button class="login-btn">LOGIN</button>
+
+      <a href="forgot.html" class="forgot">Forgot Password?</a>
+
+      <div class="divider">or</div>
+
+      <p class="signup">
+        Don’t have an account?
+        <a href="signup.html">Sign Up Here</a>
+      </p>
+    </form>
+  </div>
+
+  <!-- RIGHT IMAGE -->
+  <div class="image-panel">
+    <img src="images/bestimage.png" alt="medical">
+  </div>
+
+</div>
+
+</body>
+</html>
