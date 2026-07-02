@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Patients - MediLab Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="patient.css" />
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>MediLab</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <ul class="menu">
+         <li  ><a href="dashboardadmin.html">Dashboard</a></li>
+        <li class="active"><a href="patient.html">Patients</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="doctor.html">Doctors</a></li>
+          <li><a href="departments.html">Departments</a></li>
+        <li><a href="dashboardphar.html">Pharmacy</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+       
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="ward.html">Ward</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="invoice1.html">Invoice</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="logout.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="welcome-box">
+          <h3>Patient Management</h3>
+          <p>Manage all patient records, admissions and medical details</p>
+        </div>
+
+        <div class="user-profile">
+          <span class="username">Admin</span>
+          <img src="https://via.placeholder.com/45" alt="Admin Avatar" class="avatar">
+        </div>
+      </header>
+
+      <section class="dashboard">
+        <div class="section-title">
+          <h2>Patients Overview</h2>
+         
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+          <div class="card">
+            <span class="card-label">Total Patients</span>
+            <h3>1,248</h3>
+            <p>Registered patients</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Admitted</span>
+            <h3>324</h3>
+            <p>Currently admitted</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Discharged</span>
+            <h3>890</h3>
+            <p>Successfully discharged</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Critical Cases</span>
+            <h3>34</h3>
+            <p>Under observation</p>
+          </div>
+        </div>
+
+        <!-- Search + Filter -->
+        <div class="panel-box">
+          <div class="box-header">
+            <h3>Search Patients</h3>
+          </div>
+
+          <div class="search-area">
+     <!--   <input type="text" placeholder="Search by name..." class="search-box">
+        <input type="text" placeholder="Mobile number..." class="search-box">
+        <select class="filter-box">
+          <option>Status</option>
+          <option>Stable</option>
+          <option>Critical</option>
+          <option>Recovered</option>
+        </select>
+         <button class="search-btn">Search</button>
+        --> 
+        
+        <input type="text" id="searchId" placeholder="Search by Patient ID..." class="search-box">
+  
+  <button class="search-btn" onclick="searchPatient()">Search</button>
+  <button class="search-btn" onclick="loadPatients()">Reset</button>
+        
+       
+      </div>
+    </div>
+
+    <!-- Patient Table -->
+    <div class="panel-box">
+      <div class="box-header">
+        <h3>All Patients</h3>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+           <th style="text-align:center;">Patient ID</th>
+<th style="text-align:center;">First Name</th>
+<th style="text-align:center;">Last Name</th>
+<th style="text-align:center;">NIC</th>
+<th style="text-align:center;">Email</th>
+<th style="text-align:center;">Mobile Number</th>
+<th style="text-align:center;">Date of Birth</th>
+<th style="text-align:center;">Gender</th>
+<th style="text-align:center;">Address</th>
+<th style="text-align:center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patientTableBody">
+<!-- data yaha aayega -->
+</tbody>
+
+</table>
+
+</main>
+
+</div>
+
+<script>
+
+const JSP_URL = "patientlist.jsp";
+
+window.onload = function(){
+	loadPatients();
+	};
+
+	function loadPatients(){
+	fetch(JSP_URL)
+	.then(res => res.text())
+	.then(data => {
+	document.getElementById("patientTableBody").innerHTML = data;
+	});
+	}
+
+	function searchPatient(){
+
+	    const id = document.getElementById("searchId").value;
+
+	    if(id.trim() === ""){
+	        loadPatients(); // empty ho to sab show
+	        return;
+	    }
+
+	    fetch(JSP_URL + "?searchId=" + id)
+	    .then(res => res.text())
+	    .then(data => {
+	        document.getElementById("patientTableBody").innerHTML = data;
+	    });
+	}
+
+</script>
+
+
+</body>
+</html>

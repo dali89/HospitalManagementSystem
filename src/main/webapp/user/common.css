@@ -148,6 +148,49 @@ body {
   border: 2px solid #13c5dd;
 }
 
+.table-container{
+.table-container{
+    height:80px !important;
+    overflow-y:scroll !important;
+    border:2px solid red !important;  /* jitni height chahiye */
+  /*  overflow-y: auto;
+    overflow-x: auto;*/
+    border-radius: 12px;
+}
+
+.table-container::-webkit-scrollbar{
+    width: 8px;
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb{
+    background: #00d4ff;
+    border-radius: 20px;
+}
+
+.table-container::-webkit-scrollbar-track{
+    background: #081028;
+}
+
+
+
+table thead th{
+    position: sticky;
+    top: 0;
+    background: #0f1b3d;
+    z-index: 10;
+}
+
+
+
+
+
+
+
+
+
+
+
 /* Dashboard */
 .dashboard h2 {
   color: #000000;

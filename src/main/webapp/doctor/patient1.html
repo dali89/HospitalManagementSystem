@@ -16,7 +16,7 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <h2>🏥 MediLab</h2>
+      <h2>MediLab</h2>
       <p>Doctor Panel</p>
     </div>
 
@@ -50,11 +50,11 @@
       </div>
     </div>
 
-    <!-- Section Title -->
+    <!-- Section Title 
     <div class="section-title">
       <h2>Patient List</h2>
        <button type="reset" class="main-btn" onclick="window.location.href='addpatient.html'">+ Add Patient</button> 
-    </div>
+    </div>-->
 
     <!-- Search + Filter -->
     <div class="panel-box">
@@ -63,7 +63,7 @@
       </div>
 
       <div class="search-area">
-        <input type="text" placeholder="Search by name..." class="search-box">
+     <!--   <input type="text" placeholder="Search by name..." class="search-box">
         <input type="text" placeholder="Mobile number..." class="search-box">
         <select class="filter-box">
           <option>Status</option>
@@ -71,7 +71,15 @@
           <option>Critical</option>
           <option>Recovered</option>
         </select>
-        <button class="search-btn">Search</button>
+         <button class="search-btn">Search</button>
+        --> 
+        
+        <input type="text" id="searchId" placeholder="Search by Patient ID..." class="search-box">
+  
+  <button class="search-btn" onclick="searchPatient()">Search</button>
+  <button class="search-btn" onclick="loadPatients()">Reset</button>
+        
+       
       </div>
     </div>
 
@@ -83,68 +91,64 @@
 
       <div class="table-wrapper">
         <table>
-          <thead>
+            <thead>
             <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Mobile</th>
-              <th>Age</th>
-              <th>Problem</th>
-              <th>Last Visit</th>
-              <th>Status</th>
-              <th>Action</th>
+              <th>Patient ID</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>NIC</th>
+              <th>Email</th>
+              <th>Mobile Number</th>
+              <th>Date of Birth</th>
+              <th>Gender</th>
+              <th>Address</th>
+              <th>Actions</th>
             </tr>
           </thead>
+          <tbody id="patientTableBody">
+<!-- data yaha aayega -->
+</tbody>
 
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Rahul Sharma</td>
-              <td>9876543210</td>
-              <td>28</td>
-              <td>Fever</td>
-              <td>20 Mar 2026</td>
-              <td><span class="badge confirmed">Stable</span></td>
-              <td>
-                <button class="table-btn">View</button>
-                <button class="table-btn">Edit</button>
-              </td>
-            </tr>
+</table>
 
-            <tr>
-              <td>2</td>
-              <td>Anita Verma</td>
-              <td>9123456780</td>
-              <td>35</td>
-              <td>Chest Pain</td>
-              <td>21 Mar 2026</td>
-              <td><span class="badge cancelled">Critical</span></td>
-              <td>
-                <button class="table-btn">View</button>
-              </td>
-            </tr>
-
-            <tr>
-              <td>3</td>
-              <td>Rohan Singh</td>
-              <td>9988776655</td>
-              <td>40</td>
-              <td>Cough</td>
-              <td>19 Mar 2026</td>
-              <td><span class="badge discharged">Recovered</span></td>
-              <td>
-                <button class="table-btn">View</button>
-              </td>
-            </tr>
-
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-  </main>
+</main>
 
 </div>
+
+<script>
+
+const JSP_URL = "patientlist.jsp";
+
+window.onload = function(){
+	loadPatients();
+	};
+
+	function loadPatients(){
+	fetch(JSP_URL)
+	.then(res => res.text())
+	.then(data => {
+	document.getElementById("patientTableBody").innerHTML = data;
+	});
+	}
+
+	function searchPatient(){
+
+	    const id = document.getElementById("searchId").value;
+
+	    if(id.trim() === ""){
+	        loadPatients(); // empty ho to sab show
+	        return;
+	    }
+
+	    fetch(JSP_URL + "?searchId=" + id)
+	    .then(res => res.text())
+	    .then(data => {
+	        document.getElementById("patientTableBody").innerHTML = data;
+	    });
+	}
+
+</script>
+
 
 </body>
 </html>

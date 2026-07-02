@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Patients - MediLab Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="patient.css" />
+</head>
+<body>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>MediLab</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <ul class="menu">
+               <li  ><a href="dashboardadmin.html">Dashboard</a></li>
+        <li ><a href="patient.html">Patients</a></li>
+        <li class="active"><a href="staff.html">Staff</a></li>
+        <li ><a href="doctor.html">Doctors</a></li>
+          <li><a href="departments.html">Departments</a></li>
+        <li><a href="dashboardphar.html">Pharmacy</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+       
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="ward.html">Ward</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="invoice1.html">Invoice</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="logout.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="welcome-box">
+          <h3>Staff Management</h3>
+          <p>Manage hospital staff records, roles and working status</p>
+        </div>
+
+        <div class="user-profile">
+          <span class="username">Admin</span>
+          <img src="https://via.placeholder.com/45" alt="Admin Avatar" class="avatar">
+        </div>
+      </header>
+
+      <section class="dashboard">
+        <div class="section-title">
+          <h2>Staff Overview</h2>
+          <button class="main-btn" onclick="window.location.href='addstaff.html'">+ Add Staff</button>
+        </div>
+
+        <div class="summary-cards">
+          <div class="card">
+            <span class="card-label">Total Staff</span>
+            <h3>132</h3>
+            <p>Hospital staff members</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">On Duty</span>
+            <h3>96</h3>
+            <p>Currently working</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Reception Staff</span>
+            <h3>18</h3>
+            <p>Front desk team</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Support Staff</span>
+            <h3>38</h3>
+            <p>Ward and service team</p>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="box-header">
+            <h3>Search Staff</h3>
+          </div>
+
+          <div class="search-area">
+     <!--   <input type="text" placeholder="Search by name..." class="search-box">
+        <input type="text" placeholder="Mobile number..." class="search-box">
+        <select class="filter-box">
+          <option>Status</option>
+          <option>Stable</option>
+          <option>Critical</option>
+          <option>Recovered</option>
+        </select>
+         <button class="search-btn">Search</button>
+        --> 
+        
+        <input type="text" id="searchId" placeholder="Search by Patient ID..." class="search-box">
+  
+  <button class="search-btn" onclick="searchStaff()">Search</button>
+  <button class="search-btn" onclick="loadStaff()">Reset</button>
+        
+       
+      </div>
+    </div>
+
+    <!-- Patient Table -->
+    <div class="panel-box">
+      <div class="box-header">
+        <h3>All Staffs</h3>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+            <thead>
+         <thead>
+<tr>
+
+    <th style="text-align:center;"> Staff ID</th>
+    <th style="text-align:center;">User ID</th>
+    <th style="text-align:center;"> Full Name</th>
+     <th style="text-align:center;"> Department</th>
+    <th style="text-align:center;">Position</th>
+    <th style="text-align:center;">Created At</th>
+     <th style="text-align:center;">Action</th>
+
+</tr>
+
+          </thead>
+          <tbody id="staffTableBody">
+<!-- data yaha aayega -->
+</tbody>
+
+</table>
+
+</main>
+
+</div>
+
+<script>
+
+const JSP_URL = "staff.jsp";
+
+window.onload = function(){
+	loadStaff();
+	};
+
+	function loadStaff(){
+	fetch(JSP_URL)
+	.then(res => res.text())
+	.then(data => {
+	document.getElementById("staffTableBody").innerHTML = data;
+	});
+	}
+
+	function searchStaff(){
+
+	    const id = document.getElementById("searchId").value;
+
+	    if(id.trim() === ""){
+	        loadPatients(); // empty ho to sab show
+	        return;
+	    }
+
+	    fetch(JSP_URL + "?searchId=" + id)
+	    .then(res => res.text())
+	    .then(data => {
+	        document.getElementById("staffTableBody").innerHTML = data;
+	    });
+	}
+
+</script>
+
+
+</body>
+</html>

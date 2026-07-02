@@ -262,7 +262,7 @@ body {
 /* 🔥 IMPORTANT FIX FOR CHART */
 .chart-container {
   width: 100%;
-  height: 600px;
+  height: 300px;
   position: relative; /* MUST */
 }
 

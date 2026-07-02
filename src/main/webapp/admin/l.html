@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Lab - MediLab Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+       <h2>MediLab</h2>
+      </div>
+      <ul class="menu">
+        <li  ><a href="dashboardadmin.html">Dashboard</a></li>
+        <li ><a href="patient.html">Patients</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="doctor.html">Doctors</a></li>
+          <li><a href="departments.html">Departments</a></li>
+        <li><a href="dashboardphar.html">Pharmacy</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+       
+        <li class="active"><a href="lab.html">Lab</a></li>
+        <li><a href="ward.html">Ward</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="invoice1.html">Invoice</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="logout.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <span class="username">Madhusha</span>
+        <h2>MediLab Hospital</h2>
+        <span class="username">Prasad</span>
+      </header>
+
+      <section class="medicine-section">
+        <h3>Lab Management</h3>
+
+        <div class="top-controls">
+          
+          <div class="search-box">
+            <input type="text" placeholder="Test ID">
+            <button class="search-btn">Search</button>
+          </div>
+        </div>
+
+<form class="medicine-form" action="/hospital/Lab" method="post">
+
+  <div class="form-row">
+    <input type="number" name="patient_id" placeholder="Patient ID" required>
+    <input type="number" name="ordered_by" placeholder="Doctor ID" required>
+  </div>
+
+  <div class="form-row">
+    <input type="text" name="test_type" placeholder="Test Type" required>
+    <input type="text" name="result" placeholder="Result">
+  </div>
+
+  <div class="form-row">
+    <select name="status">
+      <option value="Ordered">Ordered</option>
+      <option value="Completed">Completed</option>
+      <option value="Pending">Pending</option>
+    </select>
+  </div>
+
+  <div class="form-buttons">
+    <button type="submit" class="main-btn" onclick="window.location.href='lab.html'">Add</button>
+     <button type="reset" class="cancel-btn" onclick="window.location.href='lab.html'">Cancel</button>
+            
+    
+  </div>
+
+</form>      </section>
+
+     
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Doctors - MediLab Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="patient.css" />
+  
+</head>
+<body>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>MediLab</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <ul class="menu">
+               <li  ><a href="dashboardadmin.html">Dashboard</a></li>
+        <li ><a href="patient.html">Patients</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li class="active"><a href="doctor.html">Doctors</a></li>
+          <li><a href="departments.html">Departments</a></li>
+        <li><a href="dashboardphar.html">Pharmacy</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+       
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="ward.html">Ward</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="invoice1.html">Invoice</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="logout.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="welcome-box">
+          <h3>Doctor Management</h3>
+          <p>Manage doctor records, departments and availability</p>
+        </div>
+
+        <div class="user-profile">
+          <span class="username">Admin</span>
+          <img src="https://via.placeholder.com/45" alt="Admin Avatar" class="avatar">
+        </div>
+      </header>
+
+      <section class="dashboard">
+        <div class="section-title">
+          <h2>Doctors Overview</h2>
+          <button class="main-btn" onclick="window.location.href='d.html'">+ Add Doctor</button>
+        </div>
+
+        <div class="summary-cards">
+          <div class="card">
+            <span class="card-label">Total Doctors</span>
+            <h3>56</h3>
+            <p>Registered specialists</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Available</span>
+            <h3>41</h3>
+            <p>Currently on duty</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Departments</span>
+            <h3>12</h3>
+            <p>Medical departments</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Surgeries Today</span>
+            <h3>09</h3>
+            <p>Scheduled operations</p>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="box-header">
+            <h3>Search Doctors</h3>
+          </div>
+
+
+        <div class="panel-box table-box">
+          <div class="box-header">
+            <h3>Doctor Records</h3>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+         <th style="text-align:center;">Doctor ID</th>
+<th style="text-align:center;">User ID</th>
+<th style="text-align:center;">Specialization</th>
+<th style="text-align:center;">Experience</th>
+<th style="text-align:center;">Availability</th>
+<th style="text-align:center;">Consultation Fee</th>
+<th style="text-align:center;">Action</th>
+                </tr>
+              </thead>
+             <tbody id="doctorTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+<script>
+
+const JSP_URL = "doctor.jsp";
+
+window.onload = function(){
+    loadDoctors();
+};
+
+// ✅ LOAD ALL DOCTORS
+function loadDoctors(){
+    fetch(JSP_URL)
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("doctorTableBody").innerHTML = data;
+    });
+}
+
+</script>
+</body>
+</html>

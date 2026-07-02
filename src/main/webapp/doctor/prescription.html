@@ -16,7 +16,7 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <h2>🏥 MediLab</h2>
+      <h2>MediLab</h2>
       <p>Doctor Panel</p>
     </div>
 
@@ -63,13 +63,10 @@
       </div>
 
       <div class="search-area">
-        <input type="text" placeholder="Search by patient name..." class="search-box">
-        <select class="filter-box">
-          <option>Status</option>
-          <option>Ongoing</option>
-          <option>Completed</option>
-        </select>
-        <button class="search-btn">Search</button>
+        <input type="text" class="search-box" id="searchId" placeholder="Search by Appointment ID">
+
+<button onclick="searchPrescription()" class="search-btn">Search</button>
+<button onclick="loadPrescription()" class="search-btn">Reset</button>
       </div>
     </div>
 
@@ -82,57 +79,16 @@
       <div class="table-wrapper">
         <table>
           <thead>
-            <tr>
-              <th>ID</th>
-              <th>Patient Name</th>
-              <th>Medicine</th>
-              <th>Dosage</th>
-              <th>Duration</th>
-              <th>Next Review</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
+          <tr>
+  <th>Prescription ID</th>
+  <th>Patient Name</th>
+  <th>Staff Name</th>
+  <th>Prescribed On</th>
+  <th>Notes</th>
+</tr>
           </thead>
 
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Riya Sharma</td>
-              <td>Paracetamol</td>
-              <td>2x/day</td>
-              <td>5 Days</td>
-              <td>22 Mar 2026</td>
-              <td><span class="badge pending">Review Soon</span></td>
-              <td>
-                <button class="table-btn">View</button>
-              </td>
-            </tr>
-
-            <tr>
-              <td>2</td>
-              <td>Aman Gupta</td>
-              <td>Amoxicillin</td>
-              <td>3x/day</td>
-              <td>7 Days</td>
-              <td>20 Mar 2026</td>
-              <td><span class="badge confirmed">Ongoing</span></td>
-              <td>
-                <button class="table-btn">Edit</button>
-              </td>
-            </tr>
-
-            <tr>
-              <td>3</td>
-              <td>Neha Singh</td>
-              <td>Vitamin C</td>
-              <td>1x/day</td>
-              <td>10 Days</td>
-              <td>25 Mar 2026</td>
-              <td><span class="badge discharged">Completed</span></td>
-              <td>
-                <button class="table-btn">View</button>
-              </td>
-            </tr>
+            <tbody id="prescriptiontableBody">
 
           </tbody>
         </table>
@@ -142,6 +98,38 @@
   </main>
 
 </div>
+<script>
+const JSP_URL = "prescription.jsp";
 
+window.onload = function(){
+loadPrescription();
+};
+
+// load all appointments
+function loadPrescription(){
+fetch(JSP_URL)
+.then(res => res.text())
+.then(data => {
+document.getElementById("prescriptiontableBody").innerHTML = data;
+});
+}
+
+// search by ID
+function searchPrescription(){
+
+let id = document.getElementById("searchId").value;
+
+if(id === ""){
+loadAppointments();
+return;
+}
+
+fetch(JSP_URL + "?searchId=" + id)
+.then(res => res.text())
+.then(data => {
+document.getElementById("prescriptiontableBody").innerHTML = data;
+});
+}
+</script>
 </body>
 </html>

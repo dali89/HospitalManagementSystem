@@ -161,30 +161,34 @@ body {
 .search-box {
   background: #ffffff;
   border: 1px solid #e4eaf1;
-  padding: 20px;
+  padding: 15px;
   border-radius: 18px;
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
-  margin-bottom: 25px;
+
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 12px;
+  flex-wrap: nowrap; /* IMPORTANT FIX */
 }
 
-/* Search Input */
 .search-input {
+  flex: 1;   /* auto space share karega */
+  min-width: 180px;
   padding: 12px 15px;
-  width: 240px;
   border: 1px solid #dce3ec;
   border-radius: 12px;
   font-size: 14px;
   outline: none;
-  transition: 0.3s;
 }
 
-.search-input:focus {
-  border-color: #13c5dd;
-  box-shadow: 0 0 4px rgba(19, 197, 221, 0.3);
+.search-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #13c5dd;
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 /* Add Button – Same Blue Style */

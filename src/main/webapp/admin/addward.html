@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Reports - MediLab Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="addward.css">
+
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>MediLab</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <ul class="menu">
+         <li  ><a href="dashboardadmin.html">Dashboard</a></li>
+        <li ><a href="patient.html">Patients</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="doctor.html">Doctors</a></li>
+          <li><a href="departments.html">Departments</a></li>
+        <li><a href="dashboardphar.html">Pharmacy</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+       
+        <li><a href="lab.html">Lab</a></li>
+        <li class="active"><a href="ward.html">Ward</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="invoice1.html">Invoice</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="logout.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="welcome-box">
+          <h3>Ward Management</h3>
+          <p>Manage all ward records</p>
+        </div>
+
+        <div class="user-profile">
+          <span class="username">Admin</span>
+          <img src="https://via.placeholder.com/45" alt="Admin Avatar" class="avatar">
+        </div>
+      </header>
+
+      <div class="panel-box">
+        <h2 class="title">Ward Details</h2>
+
+        <form class="ward-form"   action="/hospital/ward" method="post">
+
+          <div class="form-grid">
+            
+<div class="form-group">
+  <label>Ward Name</label>
+  <input type="text" name="name" placeholder="Enter ward name" required>
+</div>
+
+<div class="form-group">
+  <label>Ward Type</label>
+  <select name="type">
+    <option value="">Select Type</option>
+    <option>General</option>
+    <option>Private</option>
+    <option>Maternity</option>
+    <option>ICU</option>
+    <option>Emergency</option>
+  </select>
+</div>
+
+<div class="form-group">
+  <label>Capacity (Beds)</label>
+  <input type="number" name="capacity" placeholder="Total beds">
+</div>
+
+<div class="form-group">
+  <label>Status</label>
+  <select name="status">
+    <option>Active</option>
+    <option>Inactive</option>
+  </select>
+</div>
+
+<div class="form-group">
+  <label>Assigned Doctor</label>
+  <input type="text" name="assigned_doctor" placeholder="Doctor Name">
+</div>
+
+<div class="form-group">
+  <label>Assigned Nurse</label>
+  <input type="text" name="assigned_nurse" placeholder="Nurse Name">
+</div>
+
+          <div class="form-actions">
+            <button class="main-btn" onclick="window.location.href='ward.html'">Save Ward</button>
+            <button type="reset" class="cancel-btn" onclick="window.location.href='ward.html'">Cancel</button>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

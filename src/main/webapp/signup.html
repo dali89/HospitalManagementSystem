@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediLab Sign Up</title>
+  <link rel="stylesheet" href="signin.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="logo-icon">+</div>
+
+    <div class="brand-name">
+      Medi<span>Lab</span>
+    </div>
+
+    <div class="brand-sub">HOSPITAL</div>
+
+    <div class="welcome-text">
+      <h3>Create Account</h3>
+      <p>Join us to get started.</p>
+    </div>
+  </div>
+
+  <!-- CENTER FORM -->
+  <div class="form-panel">
+    <h2><span>Sign Up</span> New Account</h2>
+
+    <form action="signup" method="post">
+
+      <div class="input-box">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="input-box">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-box">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create password" required>
+      </div>
+
+      <div class="input-box">
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Confirm password" required>
+      </div>
+
+      <button class="login-btn">SIGN UP</button>
+
+      <div class="divider">or</div>
+
+      <p class="signup">
+        Already have an account?
+        <a href="signin.html">Sign In Here</a>
+      </p>
+
+    </form>
+  </div>
+
+  <!-- RIGHT IMAGE -->
+  <div class="image-panel">
+    <img src="images/bestimage.png" alt="medical">
+  </div>
+
+</div>
+
+</body>
+</html>

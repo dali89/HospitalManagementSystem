@@ -72,101 +72,86 @@
         <div class="table-card">
   <h3>Upcoming & Recent Appointments</h3>
 
-  <!-- SEARCH + RESET -->
-  <form action="appointment.jsp" method="get">
-  
-      <input 
-      type="text" 
-      name="searchId" 
-      placeholder="Appointment ID"
-      style="
-        padding:10px 12px;
-        width:230px;
-        border:2px solid #13c5dd;
-        border-radius:8px;
-        outline:none;
-        font-family:Poppins;
-      "
-    />
+        <!-- SEARCH -->
+        <div style="margin-bottom:15px;">
+          <input 
+            type="text" 
+            id="searchId"
+            placeholder="Appointment ID"
+            style="
+              padding:10px;
+              width:220px;
+              border:2px solid #13c5dd;
+              border-radius:8px;
+            "
+          >
 
-    <button 
-      type="submit" onclick="searchAppointment()"
-      style="
-        background:#13c5dd;
-        color:white;
-        border:none;
-        padding:10px 16px;
-        border-radius:8px;
-        cursor:pointer;
-        font-weight:600;
-      "
-    >Search</button>
+          <button onclick="searchAppointment()" class="main-btn">
+            Search
+          </button>
 
-  <!--   <input type="text" name="searchId" class="search" placeholder="Appointment ID">
-
-    <button type="submit" class="search-btn">Search</button>--> 
-
-    <button type="button" onclick="window.location.href='appointments.html'"
-      style="
-        background:#13c5dd;
-        color:white;
-        border:none;
-        padding:10px 16px;
-        border-radius:8px;
-        cursor:pointer;
-        font-weight:600;
-      " >
-      Reset
-    </button>
-
-  </form>
-
-  <br>
-
-  <!-- JSP TABLE LOAD -->
-  <iframe 
-      src="appointment.jsp"
-      width="100%"
-      height="400px"
-      style="border:none;">
-  </iframe>
-
-</div>
+          <button onclick="loadAppointments()" class="main-btn">
+            Reset
+          </button>
         </div>
-      </section>
+
+        <!-- TABLE -->
+        <table width="100%">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Problem</th>
+            </tr>
+          </thead>
+
+          <tbody id="appointmentTableBody">
+            <!-- Data from JSP -->
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
     </main>
   </div>
   
- <!-- <script>
+  <script>
+const JSP_URL = "appointment.jsp";   // ✅ correct path
 
- const JSP_URL = "/HospitalManagement/user/appointment.jsp";
+window.onload = function () {
+    loadAppointments();
+};
 
- window.onload = function () {
-     loadAppointments();
- };
+// LOAD ALL
+function loadAppointments() {
+    fetch(JSP_URL)
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("appointmentTableBody").innerHTML = data;
+    });
+}
 
- // LOAD ALL DATA (like patient page)
- function loadAppointments() {
+// SEARCH
+function searchAppointment() {
+    let id = document.getElementById("searchId").value;
 
-     fetch(SERVLET_URL)
-     .then(res => res.text())
-     .then(data => {
-         document.getElementById("appointmentTableBody").innerHTML = data;
-     });
- }
+    if(id === ""){
+        loadAppointments();
+        return;
+    }
 
- // SEARCH (NO PAGE CHANGE)
- function searchAppointment() {
-
-     let id = document.getElementById("searchId").value;
-
-     fetch(JSP_URL + "?searchId=" + encodeURIComponent(id))
-     .then(res => res.text())
-     .then(data => {
-         document.getElementById("appointmentTableBody").innerHTML = data;
-     });
- }</script>-->
-  
-  
+    fetch(JSP_URL + "?searchId=" + id)
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("appointmentTableBody").innerHTML = data;
+    });
+}
+</script>
 </body>
 </html>

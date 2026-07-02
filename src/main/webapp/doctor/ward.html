@@ -15,7 +15,7 @@
 
   <aside class="sidebar">
     <div class="sidebar-header">
-      <h2>🏥 MediLab</h2>
+      <h2>MediLab</h2>
       <p>Doctor Panel</p>
     </div>
 
@@ -56,9 +56,10 @@
   </div>
 
   <div class="right">
-    <input type="text" placeholder="Search Patient..." class="search-input">
-<button type="reset" class="add-btn" >Search Ward</button> 
-     <button type="reset" class="main-btn" onclick="window.location.href='addward.html'">+ Add Ward</button> 
+    <input type="text" class="search-box" id="searchId" placeholder="Search by Appointment ID">
+    <button onclick="searchReport()" class="main-btn">Search</button>
+    <button onclick="loadReport()" class="main-btn">Reset</button>
+     
   </div>
 </div>
       
@@ -86,41 +87,60 @@
     <div class="table-box">
       <table>
         <thead>
-          <tr>
-            <th>Patient</th>
-            <th>Ward</th>
-            <th>Bed</th>
-            <th>Status</th>
-          </tr>
-        </thead>
+                  
+<tr>
+  <th>Ward ID</th>
+  <th>Name</th>
+  <th>Type</th>
+  <th>Capacity</th>
+  <th>Status</th>
+  <th>Assigned Doctor</th>
+  <th>Assigned Nurse</th>
+</tr>
+          </thead>
 
-        <tbody>
-          <tr>
-            <td>Rahul</td>
-            <td>W-12</td>
-            <td>B-3</td>
-            <td><span class="status admitted">Admitted</span></td>
-          </tr>
+            <tbody id="wardtableBody">
 
-          <tr>
-            <td>Anita</td>
-            <td>W-8</td>
-            <td>B-1</td>
-            <td><span class="status observation">Observation</span></td>
-          </tr>
-
-          <tr>
-            <td>Ramesh</td>
-            <td>W-5</td>
-            <td>B-2</td>
-            <td><span class="status discharged">Discharged</span></td>
-          </tr>
-        </tbody>
+         
+          </tbody>
       </table>
     </div>
 
   </main>
 </div>
+<script>
+const JSP_URL = "ward.jsp";
 
+window.onload = function(){
+loadReport();
+};
+
+
+
+	// load all appointments
+	function loadReport(){
+	fetch(JSP_URL)
+	.then(res => res.text())
+	.then(data => {
+	document.getElementById("wardtableBody").innerHTML = data;
+	});
+	}
+
+function searchReport(){
+
+let id = document.getElementById("searchId").value;
+
+if(id === ""){
+loadAppointments();
+return;
+}
+
+fetch(JSP_URL + "?searchId=" + id)
+.then(res => res.text())
+.then(data => {
+document.getElementById("wardtableBody").innerHTML = data;
+});
+}
+</script>
 </body>
 </html>

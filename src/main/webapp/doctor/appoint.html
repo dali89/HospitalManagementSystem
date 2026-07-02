@@ -16,7 +16,7 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <h2>🏥 MediLab</h2>
+ <h2>MediLab</h2>
       <p>Doctor Panel</p>
     </div>
 
@@ -64,15 +64,23 @@
       </div>
 
       <div class="search-area">
-        <input type="text" placeholder="Search by patient..." class="search-box">
-        <input type="text" placeholder="Time..." class="search-box">
+        
+     <!--   <input type="text" placeholder="Search by patient..." class="search-box">
+      <input type="text" placeholder="Time..." class="search-box">
         <select class="filter-box">
           <option>Status</option>
           <option>Pending</option>
           <option>Completed</option>
           <option>Cancelled</option>
         </select>
-        <button class="search-btn">Search</button>
+          <button class="search-btn">Search</button>
+        --> 
+        
+        <input type="text" class="search-box" id="searchId" placeholder="Search by Appointment ID">
+
+<button onclick="searchAppointment()" class="search-btn">Search</button>
+<button onclick="loadAppointments()" class="search-btn">Reset</button>
+      
       </div>
     </div>
 
@@ -96,43 +104,7 @@
             </tr>
           </thead>
 
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Rahul Sharma</td>
-              <td>Dr. Madhusha</td>
-              <td>22 Mar 2026</td>
-              <td>10:00 AM</td>
-              <td><span class="badge pending">Pending</span></td>
-              <td>
-                <button class="table-btn">View</button>
-                <button class="table-btn">Edit</button>
-              </td>
-            </tr>
-
-            <tr>
-              <td>2</td>
-              <td>Anita Verma</td>
-              <td>Dr. Madhusha</td>
-              <td>22 Mar 2026</td>
-              <td>11:30 AM</td>
-              <td><span class="badge confirmed">Completed</span></td>
-              <td>
-                <button class="table-btn">View</button>
-              </td>
-            </tr>
-
-            <tr>
-              <td>3</td>
-              <td>Rohan Singh</td>
-              <td>Dr. Madhusha</td>
-              <td>22 Mar 2026</td>
-              <td>01:00 PM</td>
-              <td><span class="badge cancelled">Cancelled</span></td>
-              <td>
-                <button class="table-btn">Edit</button>
-              </td>
-            </tr>
+          <tbody id="tableBody">
 
           </tbody>
         </table>
@@ -142,6 +114,41 @@
   </main>
 
 </div>
+<script>
+
+const JSP_URL = "appointlist.jsp";
+
+window.onload = function(){
+loadAppointments();
+};
+
+// load all appointments
+function loadAppointments(){
+fetch(JSP_URL)
+.then(res => res.text())
+.then(data => {
+document.getElementById("tableBody").innerHTML = data;
+});
+}
+
+// search by ID
+function searchAppointment(){
+
+let id = document.getElementById("searchId").value;
+
+if(id === ""){
+loadAppointments();
+return;
+}
+
+fetch(JSP_URL + "?searchId=" + id)
+.then(res => res.text())
+.then(data => {
+document.getElementById("tableBody").innerHTML = data;
+});
+}
+
+</script>
 
 </body>
 </html>

@@ -50,10 +50,10 @@ public class SigninServlet extends HttpServlet {
 
 	                // 🔀 Role based redirect
 	                if ("Admin".equalsIgnoreCase(role)) {
-	                    response.sendRedirect("admin/dashboard.jsp");
+	                    response.sendRedirect("admin/dashboardadmin.html");
 
 	                } else if ("Doctor".equalsIgnoreCase(role)) {
-	                    response.sendRedirect("doctor/dashboard.jsp");
+	                    response.sendRedirect("doctor/dashboarddoctor.html");
 
 	                } else if ("Patient".equalsIgnoreCase(role)) {
 	                    response.sendRedirect("user/user1.html");

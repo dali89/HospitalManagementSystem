@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Ward - MediLab Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="patient.css" />
+</head>
+<body>
+
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>MediLab</h2>
+        <p>Admin Panel</p>
+      </div>
+
+      <ul class="menu">
+             <li  ><a href="dashboardadmin.html">Dashboard</a></li>
+        <li ><a href="patient.html">Patients</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="doctor.html">Doctors</a></li>
+          <li><a href="departments.html">Departments</a></li>
+        <li><a href="dashboardphar.html">Pharmacy</a></li>
+          <li><a href="appointments.html">Appointments</a></li>
+       
+        <li><a href="lab.html">Lab</a></li>
+        <li class="active"><a href="ward.html">Ward</a></li>
+        <li><a href="report.html">Reports</a></li>
+        <li><a href="invoice1.html">Invoice</a></li>
+         <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="logout.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="welcome-box">
+          <h3>Ward Management</h3>
+          <p>Manage wards, beds and patient room allocations</p>
+        </div>
+
+        <div class="user-profile">
+          <span class="username">Admin</span>
+          <img src="https://via.placeholder.com/45" alt="Admin Avatar" class="avatar">
+        </div>
+      </header>
+
+      <section class="dashboard">
+        <div class="section-title">
+          <h2>Ward Overview</h2>
+          <button class="main-btn" onclick="window.location.href='addward.html'">+ Add Ward</button>
+        </div>
+
+        <div class="summary-cards">
+          <div class="card">
+            <span class="card-label">Total Wards</span>
+            <h3>28</h3>
+            <p>Hospital ward units</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Occupied Beds</span>
+            <h3>184</h3>
+            <p>Currently in use</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">Vacant Beds</span>
+            <h3>46</h3>
+            <p>Available for admission</p>
+          </div>
+
+          <div class="card">
+            <span class="card-label">ICU Beds</span>
+            <h3>10</h3>
+            <p>Critical care units</p>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="box-header">
+            <h3>Search Ward Details</h3>
+          </div>
+
+          <div class="search-area">
+            <input type="text" class="search-box" id="searchId" placeholder="Search by Appointment ID">
+    <button onclick="searchReport()" class="main-btn">Search</button>
+    <button onclick="loadReport()" class="main-btn">Reset</button>
+          </div>
+        </div>
+
+        <div class="panel-box table-box">
+          <div class="box-header">
+            <h3>Ward Records</h3>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+        <thead>
+                  
+<tr>
+<th style="text-align:center;">Ward ID</th>
+<th style="text-align:center;">Name</th>
+<th style="text-align:center;">Type</th>
+<th style="text-align:center;">Capacity</th>
+<th style="text-align:center;">Status</th>
+<th style="text-align:center;">Assigned Doctor</th>
+<th style="text-align:center;">Assigned Nurse</th>
+</tr>
+          </thead>
+
+            <tbody id="wardtableBody">
+
+         
+          </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+<script>
+const JSP_URL = "ward.jsp";
+
+window.onload = function(){
+loadReport();
+};
+
+
+
+	// load all appointments
+	function loadReport(){
+	fetch(JSP_URL)
+	.then(res => res.text())
+	.then(data => {
+	document.getElementById("wardtableBody").innerHTML = data;
+	});
+	}
+
+function searchReport(){
+
+let id = document.getElementById("searchId").value;
+
+if(id === ""){
+loadAppointments();
+return;
+}
+
+fetch(JSP_URL + "?searchId=" + id)
+.then(res => res.text())
+.then(data => {
+document.getElementById("wardtableBody").innerHTML = data;
+});
+}
+</script>
+</body>
+</html>

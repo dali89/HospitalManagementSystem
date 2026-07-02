@@ -78,72 +78,69 @@
           
           
 
-  <!-- SEARCH + RESET -->
-  <form action="prescript.jsp" method="get">
+  <!-- SEARCH + RESET 
+  <form action="prescript.jsp" method="get">-->
   
-      <input 
-      type="text" 
-      name="searchId" 
-      placeholder="Prescrition ID"
-      style="
-        padding:10px 12px;
-        width:230px;
-        border:2px solid #13c5dd;
-        border-radius:8px;
-        outline:none;
-        font-family:Poppins;
-      "
-    />
 
-    <button 
-      type="submit" onclick="searchAppointment()"
-      style="
-        background:#13c5dd;
-        color:white;
-        border:none;
-        padding:10px 16px;
-        border-radius:8px;
-        cursor:pointer;
-        font-weight:600;
-      "
-    >Search</button>
+  <!-- SEARCH -->
+  <div style="margin-bottom:15px;">
+    <input type="text" id="searchId" placeholder="Prescription ID"
+      style="padding:10px;width:220px;border:2px solid #13c5dd;border-radius:8px;">
 
-  <!--   <input type="text" name="searchId" class="search" placeholder="Appointment ID">
-
-    <button type="submit" class="search-btn">Search</button>--> 
-
-    <button type="button" onclick="window.location.href='prescript.html'"
-      style="
-        background:#13c5dd;
-        color:white;
-        border:none;
-        padding:10px 16px;
-        border-radius:8px;
-        cursor:pointer;
-        font-weight:600;
-      " >
-      Reset
-    </button>
-
-  </form>
-
-  <br>
-
-  <!-- JSP TABLE LOAD -->
-  <iframe 
-      src="prescript.jsp"
-      width="100%"
-      height="400px"
-      style="border:none;">
-  </iframe>
-
-</div>
-          
-          
-          
-        </div>
-      </section>
-    </main>
+    <button onclick="searchRecords()" class="main-btn">Search</button>
+    <button onclick="loadRecords()" class="main-btn">Reset</button>
   </div>
+
+  <!-- TABLE -->
+  <table width="100%">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Notes</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+
+    <tbody id="recordTableBody">
+      <!-- data yaha aayega -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+const JSP_URL = "prescript.jsp";
+
+window.onload = function(){
+    loadRecords();
+};
+
+// LOAD ALL
+function loadRecords(){
+    fetch(JSP_URL)
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("recordTableBody").innerHTML = data;
+    });
+}
+
+// SEARCH
+function searchRecords(){
+    let id = document.getElementById("searchId").value;
+
+    if(id === ""){
+        loadRecords();
+        return;
+    }
+
+    fetch(JSP_URL + "?searchId=" + id)
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("recordTableBody").innerHTML = data;
+    });
+}
+</script>
+
 </body>
 </html>

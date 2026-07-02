@@ -11,9 +11,63 @@
   	<description></description>
   	<servlet-class>com.example.user.AddAppointment</servlet-class>
   </servlet>
+  <servlet>
+  	<servlet-name>Staff</servlet-name>
+  	<display-name>Staff</display-name>
+  	<description></description>
+  	<servlet-class>com.example.admin.Staff</servlet-class>
+  </servlet>
+  <servlet>
+  	<servlet-name>Doctor</servlet-name>
+  	<display-name>Doctor</display-name>
+  	<description></description>
+  	<servlet-class>com.example.admin.Doctor</servlet-class>
+  </servlet>
+  <servlet>
+  	<servlet-name>Depart</servlet-name>
+  	<display-name>Depart</display-name>
+  	<description></description>
+  	<servlet-class>com.example.admin.Depart</servlet-class>
+  </servlet>
+  <servlet>
+  	<servlet-name>Lab</servlet-name>
+  	<display-name>Lab</display-name>
+  	<description></description>
+  	<servlet-class>com.example.admin.Lab</servlet-class>
+  </servlet>
+  <servlet>
+  	<servlet-name>ward</servlet-name>
+  	<display-name>ward</display-name>
+  	<description></description>
+  	<servlet-class>com.example.admin.ward</servlet-class>
+  </servlet>
+ 
+
   <servlet-mapping>
   	<servlet-name>AddAppointment</servlet-name>
   	<url-pattern>/AddAppointment</url-pattern>
   </servlet-mapping>
+  <servlet-mapping>
+  	<servlet-name>Staff</servlet-name>
+  	<url-pattern>/Staff</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+  	<servlet-name>Doctor</servlet-name>
+  	<url-pattern>/Doctor</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+  	<servlet-name>Depart</servlet-name>
+  	<url-pattern>/Depart</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+  	<servlet-name>Lab</servlet-name>
+  	<url-pattern>/Lab</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+  	<servlet-name>ward</servlet-name>
+  	<url-pattern>/ward</url-pattern>
+  </servlet-mapping>
+ 
+
 
 </web-app>

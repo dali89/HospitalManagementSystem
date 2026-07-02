@@ -16,7 +16,7 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <h2>🏥 MediLab</h2>
+      <h2>MediLab</h2>
       <p>Doctor Panel</p>
     </div>
 
@@ -62,17 +62,14 @@
         <h3>Search Reports</h3>
       </div>
 
-      <div class="search-area">
-        <input type="text" placeholder="Patient name..." class="search-box">
-        <input type="text" placeholder="Test type..." class="search-box">
-        <select class="filter-box">
-          <option>Status</option>
-          <option>Pending</option>
-          <option>Completed</option>
-        </select>
-        <button class="search-btn">Search</button>
+        <div class="search-area">
+        <input type="text" class="search-box" id="searchId" placeholder="Search by Appointment ID">
+
+<button onclick="searchlab()" class="search-btn">Search</button>
+<button onclick="loadlab()" class="search-btn">Reset</button>
       </div>
     </div>
+    
 
     <!-- Report Table -->
     <div class="panel-box">
@@ -83,54 +80,19 @@
       <div class="table-wrapper">
         <table>
           <thead>
-            <tr>
-              <th>ID</th>
-              <th>Patient Name</th>
-              <th>Test Type</th>
-              <th>Date</th>
-              <th>Result</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
+<tr>
+  <th>Report ID</th>
+  <th>Patient Name</th>
+  <th>Report Type</th>
+  <th>File Path</th>
+  <th>Created On</th>
+  <th>Status</th>
+</tr>
           </thead>
 
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Rahul Sharma</td>
-              <td>Blood Test</td>
-              <td>22 Mar 2026</td>
-              <td>Normal</td>
-              <td><span class="badge confirmed">Completed</span></td>
-              <td>
-                <button class="table-btn">View</button>
-              </td>
-            </tr>
+            <tbody id="labtableBody">
 
-            <tr>
-              <td>2</td>
-              <td>Anita Verma</td>
-              <td>X-Ray</td>
-              <td>21 Mar 2026</td>
-              <td>Pending</td>
-              <td><span class="badge pending">Pending</span></td>
-              <td>
-                <button class="table-btn">Upload</button>
-              </td>
-            </tr>
-
-            <tr>
-              <td>3</td>
-              <td>Rohan Singh</td>
-              <td>COVID Test</td>
-              <td>20 Mar 2026</td>
-              <td>Negative</td>
-              <td><span class="badge confirmed">Completed</span></td>
-              <td>
-                <button class="table-btn">View</button>
-              </td>
-            </tr>
-
+         
           </tbody>
         </table>
       </div>
@@ -139,6 +101,38 @@
   </main>
 
 </div>
+<script>
+const JSP_URL = "labreport.jsp";
 
+window.onload = function(){
+loadlab();
+};
+
+// load all appointments
+function loadlab(){
+fetch(JSP_URL)
+.then(res => res.text())
+.then(data => {
+document.getElementById("labtableBody").innerHTML = data;
+});
+}
+
+// search by ID
+function searchlab(){
+
+let id = document.getElementById("searchId").value;
+
+if(id === ""){
+loadAppointments();
+return;
+}
+
+fetch(JSP_URL + "?searchId=" + id)
+.then(res => res.text())
+.then(data => {
+document.getElementById("labtableBody").innerHTML = data;
+});
+}
+</script>
 </body>
 </html>
